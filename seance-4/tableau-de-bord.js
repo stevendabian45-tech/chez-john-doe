@@ -6,28 +6,65 @@ import { verifier, bilan, pause } from "../outils/verifier.js";
 
 // 1. Carte (/plats) et commandes (/commandes) EN MÊME TEMPS. Renvoie { plats, commandes }
 async function chargerTout() {
-  // À compléter
+  const [plats, commandes] = await Promise.all([
+    obtenirJSON(`${API}/plats`),
+    obtenirJSON(`${API}/commandes`)
+  ]);
+
+  return { plats, commandes };
 }
 
 // 3. Promise.all sur /plats, /commandes et /erreur (les « promotions », en panne)
 async function tableauDeBordAll() {
-  // À compléter
+  const [plats, commandes, promotions] = await Promise.all([
+    obtenirJSON(`${API}/plats`),
+    obtenirJSON(`${API}/commandes`),
+    obtenirJSON(`${API}/erreur`)
+  ]);
+
+  return { plats, commandes, promotions };
 }
 
 // 4. Promise.allSettled sur les mêmes adresses.
 // Renvoie { plats, commandes, promotions, erreurs } : null pour un bloc en échec, erreurs = les messages
 async function tableauDeBordAllSettled() {
-  // À compléter
+  const resultats = await Promise.allSettled([
+    obtenirJSON(`${API}/plats`),
+    obtenirJSON(`${API}/commandes`),
+    obtenirJSON(`${API}/erreur`)
+  ]);
+
+  const erreurs = [];
+
+  const [plats, commandes, promotions] = resultats.map((r) => {
+    if (r.status === "fulfilled") {
+      return r.value;
+    }
+
+    erreurs.push(r.reason.message);
+    return null;
+  });
+
+  return { plats, commandes, promotions, erreurs };
 }
 
 // 6. La valeur de « promesse » si elle arrive avant « ms » millisecondes, sinon l'erreur "Délai dépassé"
 async function avecDelaiMaximum(promesse, ms) {
-  // À compléter
+  return Promise.race([
+    promesse,
+    pause(ms).then(() => {
+      throw new Error("Délai dépassé");
+    })
+  ]);
 }
 
 // 7. Promise.any sur /aleatoire, /instable?echecs=1&cle=<unique> et /lent?ms=1500
 async function premiereReponse() {
-  // À compléter
+  return Promise.any([
+    obtenirJSON(`${API}/aleatoire`),
+    obtenirJSON(`${API}/instable?echecs=1&cle=test`),
+    obtenirJSON(`${API}/lent?ms=1500`)
+  ]);
 }
 
 // ---------- Exécution : ne pas modifier ----------
