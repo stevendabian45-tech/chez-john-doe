@@ -20,26 +20,60 @@ function preparerPlat(nom, ms) {
 // affichez le message ou « Erreur : … », puis « Ticket fermé ».
 // N'oubliez pas de RENVOYER la chaîne de promesses (return preparerPlat(...)...).
 function etape1(nom) {
-  // À compléter
+  return preparerPlat(nom, 1000)
+    .then((message) => {
+      console.log(message);
+    })
+    .catch((erreur) => {
+      console.log(`Erreur : ${erreur.message}`);
+    })
+    .finally(() => {
+      console.log("Ticket fermé");
+    });
 }
 
 // ---------- Étape 2 : async / await ----------
 // Salade d'avocat (500 ms), puis Kedjenou de poulet (1000 ms), puis Dêguê (300 ms),
 // l'un APRÈS l'autre. Affichez chaque message. Renvoyez la durée totale en ms.
 async function servirMenu() {
-  // À compléter
+  const start = Date.now();
+  const plats = [
+    { nom: "Salade d'avocat", ms: 500 },
+    { nom: "Kedjenou de poulet", ms: 1000 },
+    { nom: "Dêguê", ms: 300 },
+  ];
+
+  for (const plat of plats) {
+    const message = await preparerPlat(plat.nom, plat.ms);
+    console.log(message);
+  }
+
+  const end = Date.now();
+  return end - start;
 }
 
 // ---------- Étape 3 : les erreurs ----------
 // Essaie de préparer « nom » (300 ms). En cas d'erreur : affiche l'erreur et prépare un Garba (300 ms).
 // Renvoie toujours un message. Affiche « Ticket fermé » dans tous les cas.
 async function servirAvecSecours(nom) {
-  // À compléter
+  try {
+    const message = await preparerPlat(nom, 300);
+    return message;
+  } catch (erreur) {
+    console.log(`Erreur : ${erreur.message}`);
+    const messageSecours = await preparerPlat("Garba", 300);
+    return messageSecours;
+  } finally {
+    console.log("Ticket fermé");
+  }
 }
 
 // Lance l'erreur "Commande vide" si commande.lignes est vide ; renvoie "Commande valide" sinon.
 async function verifierCommande(commande) {
-  // À compléter
+  if (!commande.lignes || commande.lignes.length === 0) {
+    throw new Error("Commande vide");
+  }
+  return "Commande valide";
 }
 
 // ---------- Exécution et vérifications : ne pas modifier ----------
