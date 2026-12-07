@@ -26,7 +26,7 @@ async function obtenirJSON(url, options) {
 
 // ---------- Étape 1 : la carte ----------
 async function lireCarte() {
-  return obtenirJSON(`${API}/plats`); 
+  return obtenirJSON(`${API}/plats`);
 }
 
 // ---------- Étape 3 : un message clair pour chaque erreur ----------
@@ -81,5 +81,7 @@ try {
   console.log("  ?! La commande invalide a été acceptée");
 } catch (erreur) {
   console.log(`  Commande refusée (statut ${erreur.statut}) :`, erreur.message);
-  for (const detail of erreur.details ?? []) console.log("     -", detail);
-}
+  if (erreur.details?.length) {
+    console.log("  Détails :", erreur.details);
+  }
+} 
