@@ -22,6 +22,7 @@ function trouverPlat(liste, id) {
   return liste.find((plat) => plat.id === id)
 }
 
+
 // 4. Les NOMS des boissons (filter puis map)
 function boissons(liste) {
   return liste
@@ -31,7 +32,7 @@ function boissons(liste) {
 
 // 5. true s'il y a au moins un plat épicé (some)
 function ilYaDesPlatsEpices(liste) {
-  return liste.some((plat) => plat.epice);
+  return liste.some((plat) => plat.epice === true);
 }
 
 // ---------- Étape 2 : calculer avec reduce ----------
@@ -41,36 +42,34 @@ function prixTotal(liste) {
   return liste.reduce((total, plat) => total + plat.prix, 0);
 }
 
-// 7. Un objet qui compte les plats par catégorie : { plat: 6, entree: 2, ... }
+// 7. Un objet qui compte les plats par catégorie
 function nombreParCategorie(liste) {
   return liste.reduce((compteur, plat) => {
-    if (!compteur[plat.categorie]) {
-      compteur[plat.categorie] = 0;
-    }
-    compteur[plat.categorie]++;
+    compteur[plat.categorie] = (compteur[plat.categorie] || 0) + 1;
     return compteur;
   }, {});
 }
 
 // ---------- Étape 3 : vos fonctions qui prennent un rappel ----------
 
-// 8. Une COPIE de la liste, triée selon critere (du plus petit au plus grand)
+// 8. Une copie de la liste, triée selon critere
 function trierPar(liste, critere) {
   return [...liste].sort((a, b) => critere(a) - critere(b));
 }
 
-// 9. Le nombre d'éléments pour lesquels condition renvoie true (avec for…of, sans filter)
+// 9. Le nombre d'éléments pour lesquels condition renvoie true
 function compterSi(liste, condition) {
-  let total = 0;
+  let compteur = 0;
 
   for (const element of liste) {
     if (condition(element)) {
-      total++;
+      compteur++;
     }
   }
 
-  return total;
+  return compteur;
 }
+
 
 // ---------- Vérifications : ne pas modifier ----------
 console.log("\nÉtape 1");
